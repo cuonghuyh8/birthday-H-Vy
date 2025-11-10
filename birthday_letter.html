@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Thư sinh nhật — Dành tặng vợ yêu</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --paper:#f7efe6;
+      --ink:#2b2b2b;
+      --accent:#b88b6f;
+    }
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: "Playfair Display", serif;
+      background: linear-gradient(180deg,#efe6dc 0%, #f9f6f3 100%);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+    .card{
+      width:100%;
+      max-width:760px;
+      background:var(--paper);
+      border-radius:12px;
+      box-shadow: 0 10px 30px rgba(22,18,15,0.12);
+      padding:36px;
+      position:relative;
+      overflow:hidden;
+      border:1px solid rgba(0,0,0,0.04);
+    }
+    .grain{
+      pointer-events:none;
+      position:absolute;
+      inset:0;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300"><filter id="g"><feTurbulence baseFrequency="0.9" numOctaves="2" result="t"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(%23g)" opacity="0.03" fill="%23000"/></svg>');
+      mix-blend-mode: multiply;
+      opacity:0.6;
+    }
+    .seal{
+      position:absolute;
+      right:28px;
+      top:24px;
+      font-family: "Dancing Script", cursive;
+      font-size:22px;
+      color:var(--accent);
+      transform:rotate(-12deg);
+      opacity:0.9;
+    }
+    h1{
+      font-family: "Dancing Script", cursive;
+      font-size:44px;
+      margin:0 0 6px 0;
+      color:var(--accent);
+    }
+    .meta{
+      color:rgba(0,0,0,0.45);
+      font-size:14px;
+      margin-bottom:18px;
+    }
+    .letter{
+      font-size:20px;
+      line-height:1.7;
+      color:var(--ink);
+      font-family: "Dancing Script", cursive;
+      background: linear-gradient(transparent 94%, rgba(0,0,0,0.02) 96%);
+      padding:18px 22px;
+      border-radius:8px;
+    }
+    .footer{
+      margin-top:22px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      color:rgba(0,0,0,0.6);
+      font-size:14px;
+    }
+    .flower{
+      opacity:0.14;
+      width:160px;
+      height:160px;
+      position:absolute;
+      left:-40px;
+      bottom:-30px;
+      transform:rotate(-12deg);
+      background-image: radial-gradient(circle at 30% 30%, rgba(184,139,111,0.18), transparent 25%),
+                        radial-gradient(circle at 70% 70%, rgba(184,139,111,0.12), transparent 25%);
+      border-radius:50%;
+    }
+    .float-anim{
+      animation: float 6s ease-in-out infinite;
+    }
+    @keyframes float{
+      0%{transform:translateY(0)}
+      50%{transform:translateY(-8px)}
+      100%{transform:translateY(0)}
+    }
+    .controls{
+      display:flex;
+      gap:8px;
+      align-items:center;
+    }
+    button{
+      background:transparent;
+      border:1px dashed rgba(0,0,0,0.08);
+      padding:8px 12px;
+      border-radius:8px;
+      cursor:pointer;
+      font-size:13px;
+    }
+    .note{font-size:13px;color:rgba(0,0,0,0.45)}
+    @media (max-width:560px){
+      .letter{font-size:18px}
+      h1{font-size:34px}
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="grain"></div>
+    <div class="seal">Vợ yêu</div>
+    <h1 class="float-anim">Chúc mừng sinh nhật</h1>
+    <div class="meta">Một bức thư nhỏ dành tặng vợ yêu — vintage &amp; lãng mạn</div>
+
+    <div class="letter" id="letter">
+Chúc mừng sinh nhật vui vẽ vợ yêu. Và cùng là bắt đầu 1 tuổi mới thật nhiều may mắn hơn và thành công hơn. Chúc vợ yêu luôn xinh đẹp (đương nhiên trong mắt anh em luôn là nhất, người hậu phương đẹp nhất của anh, người anh thương yêu nhất). Chúc em tuổi mới chăm lo tốt hơn cho bản thân của mình. Tuổi mới của vợ cũng là bước ngoặt mới của anh — anh sẽ cố gắng hơn để làm được những mục tiêu như anh đã nói, cố gắng hơn để vợ chính thức về chung nhà với anh và cố gắng hơn để lo cho vợ được trọn vẹn hơn. Những năm qua thật sự vật vã vì anh :(, thương vợ rất nhiều. Mong tuổi mới của vợ anh sẽ lo hết phần còn lại cho vợ và cho gia đình nhỏ của chúng ta. Chúc vợ trong công việc lúc nào cũng suôn sẻ thuận lợi và vui vẽ cùng những người đồng hành cùng mình yêu quí. VÀ YÊU VỢ, YÊU EM, YÊU VY.
+    </div>
+
+    <div class="footer">
+      <div class="controls">
+        <button id="playBtn">▶️ Phát nhạc nền</button>
+        <button id="pauseBtn">⏸ Dừng</button>
+        <div class="note">Nhấn "Phát" nếu muốn âm nhạc.</div>
+      </div>
+      <div class="note">Mở trên điện thoại để trải nghiệm tốt hơn ✨</div>
+    </div>
+
+    <div class="flower"></div>
+  </div>
+
+  <!-- Audio: by default there's no online source. Replace src with a public MP3 URL you like. -->
+  <!-- Example free sources: Pixabay, Free Music Archive. To autoload a track, host it somewhere public and paste the link here. -->
+  <audio id="bgAudio" loop>
+    <!-- <source src="https://example.com/your-piano-track.mp3" type="audio/mpeg"> -->
+    <!-- If you leave empty, audio will not play until user supplies a file or link. -->
+  </audio>
+
+  <script>
+    const playBtn = document.getElementById('playBtn');
+    const pauseBtn = document.getElementById('pauseBtn');
+    const audio = document.getElementById('bgAudio');
+
+    playBtn.addEventListener('click', () => {
+      // If audio has no source, try to show a prompt to the user to add/upload.
+      if(!audio.querySelector('source')){
+        alert('Hiện tại trang chưa có tệp âm nhạc gắn sẵn. Bạn có thể sửa file HTML và thay src của thẻ <source> bằng 1 đường dẫn MP3 công khai (ví dụ từ Pixabay).');
+        return;
+      }
+      audio.play();
+    });
+    pauseBtn.addEventListener('click', () => {
+      audio.pause();
+    });
+
+    // small gentle glow effect
+    const letter = document.getElementById('letter');
+    let glow = 0;
+    setInterval(()=> {
+      glow = (glow + 0.5) % 6;
+      letter.style.boxShadow = `0 ${glow}px ${Math.abs(glow)*2}px rgba(184,139,111,0.04)`;
+    }, 300);
+  </script>
+</body>
+</html>
